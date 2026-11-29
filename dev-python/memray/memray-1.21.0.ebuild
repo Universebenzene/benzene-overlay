@@ -5,18 +5,18 @@ EAPI=8
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=standalone
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
 DESCRIPTION="A memory profiler for Python applications"
 HOMEPAGE="https://bloomberg.github.io/memray"
 SRC_URI="https://github.com/bloomberg/memray/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
-	$(python_gen_useflags python3_15)? ( $(pypi_wheel_url ${PN} ${PV} "cp315" "cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64") )
 	$(python_gen_useflags python3_14)? ( $(pypi_wheel_url ${PN} ${PV} "cp314" "cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64") )
 	$(python_gen_useflags python3_13)? ( $(pypi_wheel_url ${PN} ${PV} "cp313" "cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64") )
 	$(python_gen_useflags python3_12)? ( $(pypi_wheel_url ${PN} ${PV} "cp312" "cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64") )
 "
+#	$(python_gen_useflags python3_15)? ( $(pypi_wheel_url ${PN} ${PV} "cp315" "cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64") )
 #	$(python_gen_useflags python3_10)? ( $(pypi_wheel_url ${PN} ${PV} "cp310" "cp310-manylinux_2_12_x86_64.manylinux2010_x86_64") )
 
 LICENSE="BSD"
@@ -31,11 +31,16 @@ RDEPEND=">=dev-python/jinja2-2.9[${PYTHON_USEDEP}]
 "
 BDEPEND="test? (
 		dev-python/ipython[${PYTHON_USEDEP}]
-		dev-python/greenlet[${PYTHON_USEDEP}]
-		dev-debug/gdb[lzma]
-		llvm-core/lldb[lzma]
+		dev-python/pyarrow[${PYTHON_USEDEP}]
 	)
 "
+#BDEPEND="test? (
+#		dev-python/ipython[${PYTHON_USEDEP}]
+#		dev-python/greenlet[${PYTHON_USEDEP}]
+#		dev-debug/gdb[lzma]
+#		llvm-core/lldb[lzma]
+#	)
+#"
 
 EPYTEST_PLUGINS=( pytest-textual-snapshot syrupy )
 distutils_enable_tests pytest
@@ -57,10 +62,7 @@ distutils_enable_sphinx docs dev-python/sphinx-argparse dev-python/furo dev-pyth
 #)
 
 python_compile() {
-	if use $(python_gen_useflags python3_15); then
-		local _pytag="cp315"
-		local _abitag="cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64"
-	elif use $(python_gen_useflags python3_14); then
+	if use $(python_gen_useflags python3_14); then
 		local _pytag="cp314"
 		local _abitag="cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64"
 	elif use $(python_gen_useflags python3_13); then
@@ -69,6 +71,9 @@ python_compile() {
 	elif use $(python_gen_useflags python3_12); then
 		local _pytag="cp312"
 		local _abitag="cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64"
+	#if use $(python_gen_useflags python3_15); then
+	#	local _pytag="cp315"
+	#	local _abitag="cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64"
 	#elif use $(python_gen_useflags python3_10); then
 	#	local _pytag="cp310"
 	#	local _abitag="cp310-manylinux_2_12_x86_64.manylinux2010_x86_64"
