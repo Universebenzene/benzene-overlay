@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
 PYPI_VERIFY_REPO=https://github.com/zblz/naima
-PYTHON_COMPAT=( python3_{11..13} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 GIT_RAW_URI="https://github.com/zblz/naima/raw/refs/tags/${PV}/docs/_static"
 
@@ -29,7 +29,7 @@ SRC_URI+=" doc? (
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~amd64" # ds9 <- sherpa no x86 KEYWORD
+KEYWORDS="~amd64 ~x86"
 IUSE="doc examples intersphinx"
 RESTRICT="intersphinx? ( network-sandbox )"
 REQUIRED_USE="intersphinx? ( doc )"
