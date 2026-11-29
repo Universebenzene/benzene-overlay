@@ -18,7 +18,7 @@ KEYWORDS="~amd64 ~x86"
 
 RDEPEND=">=dev-python/numpy-1.23.2[${PYTHON_USEDEP}]
 	>=dev-python/sympy-1.9.0[${PYTHON_USEDEP}]
-	>dev-python/packaging-22.0[${PYTHON_USEDEP}]
+	>=dev-python/packaging-22.0[${PYTHON_USEDEP}]
 "
 BDEPEND="test? (
 		dev-python/astropy[${PYTHON_USEDEP}]
