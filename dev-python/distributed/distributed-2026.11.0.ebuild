@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
 
@@ -50,6 +50,7 @@ BDEPEND=">=dev-python/setuptools-scm-9[${PYTHON_USEDEP}]
 		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/paramiko[${PYTHON_USEDEP}]
 		dev-python/pyarrow[${PYTHON_USEDEP}]
+		<dev-python/pytest-9.2[${PYTHON_USEDEP}]
 		dev-python/python-snappy[${PYTHON_USEDEP}]
 		dev-python/scipy[${PYTHON_USEDEP}]
 		dev-python/uvloop[${PYTHON_USEDEP}]
