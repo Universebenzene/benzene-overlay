@@ -262,7 +262,7 @@ dev-python/sphinx-last-updated-by-git    | 0.3.8                             | R
 dev-python/sphinx-mdinclude              | 0.6.2                             |
 dev-python/sphinx-reredirects            | 1.0.0; 1.1.0                      |
 dev-python/sphinx-selective-exclude      | 1.0.3-r2                          | Doc & test dep for pyx
-dev-python/sphinx-sitemap                | 2.6.0; 2.9.0                      |
+dev-python/sphinx-sitemap                | 2.6.0; 2.9.1                      |
 dev-python/sphinx-py3doc-enhanced-theme  | 2.4.0                             |
 dev-python/sphinxcontrib-globalsubs      | 0.1.2; 1.1.0                      |
 dev-python/sphinxcontrib-googleanalytics | 0.6                               |
