@@ -4,7 +4,8 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{11..14} )
+PYPI_VERIFY_REPO=https://github.com/astropy/asdf-astropy
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
@@ -19,9 +20,10 @@ RESTRICT="intersphinx? ( network-sandbox )"
 REQUIRED_USE="intersphinx? ( doc )"
 
 RDEPEND=">=dev-python/asdf-3.3.0[${PYTHON_USEDEP}]
-	>=dev-python/asdf-coordinates-schemas-0.4[${PYTHON_USEDEP}]
+	>=dev-python/asdf-coordinates-schemas-0.5[${PYTHON_USEDEP}]
+	>=dev-python/asdf-standard-1.5.0[${PYTHON_USEDEP}]
 	>=dev-python/asdf-transform-schemas-0.6[${PYTHON_USEDEP}]
-	>=dev-python/astropy-6.0[${PYTHON_USEDEP}]
+	>=dev-python/astropy-6.1[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.26.4[${PYTHON_USEDEP}]
 	>=dev-python/packaging-19[${PYTHON_USEDEP}]
 "
@@ -29,7 +31,7 @@ BDEPEND=">=dev-python/setuptools-scm-3.4[${PYTHON_USEDEP}]
 	doc? (
 		${RDEPEND}
 		dev-python/sphinx-asdf[${PYTHON_USEDEP}]
-		dev-python/sphinx-astropy[${PYTHON_USEDEP}]
+		dev-python/sphinx-astropy[${PYTHON_USEDEP},confv2]
 		dev-python/tomli[${PYTHON_USEDEP}]
 		media-gfx/graphviz
 	)
@@ -37,7 +39,8 @@ BDEPEND=">=dev-python/setuptools-scm-3.4[${PYTHON_USEDEP}]
 "
 PDEPEND="test? ( >=dev-python/gwcs-0.22[${PYTHON_USEDEP}] )"
 
-EPYTEST_PLUGINS=( pytest-{asdf-plugin,astropy-header,doctestplus} )
+#EPYTEST_PLUGINS=( pytest-{asdf-plugin,astropy-header,doctestplus} )
+EPYTEST_PLUGINS=( pytest-asdf-plugin )
 distutils_enable_tests pytest
 #distutils_enable_sphinx docs dev-python/sphinx-asdf dev-python/sphinx-astropy
 
