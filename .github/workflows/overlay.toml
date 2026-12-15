@@ -342,11 +342,6 @@ source = "pypi"
 use_max_tag = true
 pypi = "azure-core"
 
-["dev-python/base58"]
-source = "pypi"
-use_max_tag = true
-pypi = "base58"
-
 ["dev-python/bases"]
 source = "pypi"
 use_max_tag = true
