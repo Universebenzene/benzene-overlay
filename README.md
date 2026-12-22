@@ -173,7 +173,7 @@ dev-python/mdformat{,-tables}      | 1.0.0 / 1.0.0                              
 dev-python/miniballcpp             | 0.2.3                                                      | Optional for yt
 dev-python/msrest                  | 0.7.1                                                      | SunPy, h5pyd related
 dev-python/msrestazure             | 0.6.4\_p1                                                  | SunPy, h5pyd related
-dev-python/multiformats            | 0.3.1\_p4                                                  | Optional for new ratarmount{,core} <- ipfsspec. Dependencies like bases(base58) and multiformats-config are not included in this table. <!--For more functions with pycryptodomex you need to add [parona-overlay](https://gitlab.com/Parona/parona-overlay)-->
+dev-python/multiformats            | 0.3.1\_p4                                                  | Optional for new ratarmount{,core} <- ipfsspec. Dependencies like bases and multiformats-config are not included in this table. <!--For more functions with pycryptodomex you need to add [parona-overlay](https://gitlab.com/Parona/parona-overlay)-->
 dev-python/multivolumefile         | 0.2.3                                                      | Optional for new ratarmount{,core} <- py7zr
 dev-python/numcodecs               | 0.13.1; 0.15.2; 0.16.6; 0.17.1                             | Pulled in by zarr
 dev-python/optimagic               | 0.5.4                                                      | Optional for new sherpa
